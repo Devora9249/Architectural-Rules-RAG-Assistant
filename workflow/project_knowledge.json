@@ -1,0 +1,151 @@
+{
+    "extracted_rules": [
+        {
+            "scope": "Controllers",
+            "rule_action": "Keep controllers thin",
+            "rule_status": "Recommended",
+            "code_example": null,
+            "justification": "Business logic should be delegated to services for better organization and maintainability."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Use attribute routing and action attributes",
+            "rule_status": "Mandatory",
+            "code_example": "[Route(\"api/[controller]\")]",
+            "justification": "Attribute routing provides a clean and organized way to define routes, making the code more readable and maintainable."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Use model binding and DTOs",
+            "rule_status": "Mandatory",
+            "code_example": null,
+            "justification": "Model binding and DTOs ensure consistent and structured handling of request and response data, improving code quality and maintainability."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Apply authorization using attributes",
+            "rule_status": "Mandatory",
+            "code_example": "[Authorize]",
+            "justification": "Authorization attributes help enforce security measures, ensuring that only authorized users can access specific endpoints."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Use model validation attributes",
+            "rule_status": "Mandatory",
+            "code_example": null,
+            "justification": "Model validation attributes provide a standardized way to validate input, improving data integrity and user experience."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Return appropriate HTTP responses",
+            "rule_status": "Recommended",
+            "code_example": "BadRequest(ModelState)",
+            "justification": "Returning appropriate HTTP responses helps communicate the status of the request to the client, aiding in debugging and user feedback."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Preferred signature for actions returning data",
+            "rule_status": "Recommended",
+            "code_example": "public async Task<ActionResult<IEnumerable<CartItemResponseDto>>> GetCart()",
+            "justification": "This signature leverages automatic content negotiation and provides helpful HTTP responses, improving the overall user experience."
+        },
+        {
+            "scope": "Controllers",
+            "rule_action": "Security: trusted identity from token",
+            "rule_status": "Mandatory",
+            "code_example": "var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;\nif (userIdClaim == null) return Unauthorized();\nvar userId = int.Parse(userIdClaim);\nvar result = await _service.GetCartAsync(userId);",
+            "justification": "Extracting identity claims from the authenticated user prevents privilege escalation and tampering, ensuring secure access to resources."
+        },
+        {
+            "scope": "Repositories",
+            "rule_action": "Focus on data access",
+            "rule_status": "Mandatory",
+            "code_example": null,
+            "justification": "Repositories should be responsible for data access operations, keeping the code modular and maintainable."
+        },
+        {
+            "scope": "Repositories",
+            "rule_action": "Use async EF Core APIs",
+            "rule_status": "Recommended",
+            "code_example": "ToListAsync",
+            "justification": "Async APIs improve performance and scalability by utilizing non-blocking operations."
+        },
+        {
+            "scope": "Repositories",
+            "rule_action": "Return domain models or EF entities",
+            "rule_status": "Mandatory",
+            "code_example": null,
+            "justification": "Returning domain models or EF entities ensures that repositories are focused on data access, simplifying testing and maintaining a clear separation of concerns."
+        },
+        {
+            "scope": "Repositories",
+            "rule_action": "Avoid returning DTOs directly",
+            "rule_status": "Recommended",
+            "code_example": null,
+            "justification": "Returning specific shapes or projections from repositories and mapping in services improves performance and keeps the repository layer focused."
+        },
+        {
+            "scope": "Repositories",
+            "rule_action": "Use EF Core commands for migrations",
+            "rule_status": "Mandatory",
+            "code_example": "dotnet ef migrations add Name",
+            "justification": "Using EF Core commands for migrations ensures that database schema changes are managed consistently and efficiently."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Keep services unit-testable",
+            "rule_status": "Recommended",
+            "code_example": null,
+            "justification": "Unit-testable services improve code quality and maintainability, allowing for easier debugging and testing of business logic."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Prefer small, single-responsibility services",
+            "rule_status": "Recommended",
+            "code_example": null,
+            "justification": "Small, focused services improve code organization and maintainability, making it easier to understand and modify the codebase."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Use async/await for I/O-bound operations",
+            "rule_status": "Mandatory",
+            "code_example": "async Task<T>",
+            "justification": "Async/await improves performance and scalability by allowing non-blocking operations, especially for I/O-bound tasks."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Handle exceptions at boundaries",
+            "rule_status": "Recommended",
+            "code_example": null,
+            "justification": "Handling exceptions at boundaries ensures that error responses are consistent and that middleware can provide a standardized error handling mechanism."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Map domain models/entities to DTOs in services",
+            "rule_status": "Mandatory",
+            "code_example": null,
+            "justification": "Mapping in services ensures a clear separation of concerns and improves the maintainability of the codebase."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Use Serilog for structured logging",
+            "rule_status": "Recommended",
+            "code_example": "logger.LogInformation(\"Processed {GiftId} in {ElapsedMs}ms\", id, elapsedMs)",
+            "justification": "Structured logging provides more context and improves the readability of log messages, aiding in debugging and issue resolution."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Do not log secrets or PII",
+            "rule_status": "Mandatory",
+            "code_example": null,
+            "justification": "Avoiding logging sensitive information ensures data privacy and security, preventing potential data breaches."
+        },
+        {
+            "scope": "Services",
+            "rule_action": "Use appropriate log levels",
+            "rule_status": "Recommended",
+            "code_example": "Debug/Information/Warning/Error/Critical",
+            "justification": "Using appropriate log levels helps developers and administrators quickly identify and prioritize issues based on their severity."
+        }
+    ]
+}
